@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronRight, Heart, Leaf, Zap, Award, ArrowRight, ShieldCheck, Target, Handshake, Gem, Menu, Plus, Sparkles, Globe, CheckCircle2, Users, Lightbulb } from 'lucide-react';
+import { ChevronRight, Heart, Leaf, Zap, Award, ArrowRight, ShieldCheck, Target, Handshake, Gem, Menu, Plus, Sparkles, Globe, CheckCircle2, Users, Lightbulb, Home, Mail, FlaskConical, Info } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { BackgroundPaths } from "@/components/ui/background-paths";
@@ -13,16 +13,11 @@ import { Counter } from "@/components/ui/counter";
 
 export default function ClearomaHome() {
   const [selectedProduct, setSelectedProduct] = useState(0);
-  const [logoCacheKey, setLogoCacheKey] = useState<number | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   const aboutRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    setLogoCacheKey(Date.now());
-  }, []);
 
   const scrollTo = (ref: React.RefObject<HTMLElement>) => {
     ref.current?.scrollIntoView({ behavior: 'smooth' });
@@ -68,12 +63,12 @@ export default function ClearomaHome() {
     },
     {
       id: 5,
-      name: 'Bacdanol',
-      scent: 'Rich Sandalwood',
-      color: '#FDE6B0', // Softer Amber/Yellow
-      description: 'Warm, woody, and creamy sandalwood for fine fragrances.',
-      imageUrl: '/CARDS/rich_sandelwood_card.png',
-      productIndex: 3,
+      name: 'Anisyl acetone',
+      scent: 'Floral Powdery',
+      color: '#DBEAFE', // Softer Blue
+      description: 'Sweet, floral, and slightly spicy aroma for fine fragrances.',
+      imageUrl: '/CARDS/Anisyl acetone.png',
+      productIndex: 4,
     }
   ];
 
@@ -106,7 +101,7 @@ export default function ClearomaHome() {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
           <Link href="/">
-            {logoCacheKey && <Image src={`/logo.png?v=${logoCacheKey}`} alt="Clearoma Logo" width={150} height={50} className="cursor-pointer" />}
+            <Image src="/logo.png" alt="Clearoma Logo" width={150} height={50} className="cursor-pointer" />
           </Link>
           <div className="hidden md:flex gap-12 font-light text-gray-700">
             <Link href="/" className="hover:text-green-600 transition">Home</Link>
@@ -147,24 +142,29 @@ export default function ClearomaHome() {
                   {/* Navigation Links */}
                   <nav className="flex-1 flex flex-col gap-2">
                     {[
-                      { href: "/", label: "Home", icon: "🏠" },
-                      { href: "/about", label: "About", icon: "✨" },
-                      { href: "/products", label: "Products", icon: "🧪" },
-                      { href: "/strategies", label: "Strategies", icon: "🎯" },
-                      { href: "/#contact", label: "Contact", icon: "📧", isScroll: true },
-                    ].map((item, idx) => (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="group flex items-center gap-4 px-4 py-4 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-all duration-300"
-                        style={{ animationDelay: `${idx * 50}ms` }}
-                      >
-                        <span className="text-xl group-hover:scale-110 transition-transform duration-300">{item.icon}</span>
-                        <span className="text-lg font-medium tracking-wide">{item.label}</span>
-                        <ChevronRight className="ml-auto w-4 h-4 text-gray-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                      </Link>
-                    ))}
+                      { href: "/", label: "Home", icon: Home },
+                      { href: "/about", label: "About", icon: Info },
+                      { href: "/products", label: "Products", icon: FlaskConical },
+                      { href: "/strategies", label: "Strategies", icon: Target },
+                      { href: "/#contact", label: "Contact", icon: Mail },
+                    ].map((item, idx) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.label}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="group flex items-center gap-4 px-5 py-4 rounded-2xl text-gray-600 hover:text-green-700 hover:bg-green-50/50 transition-all duration-300 border border-transparent hover:border-green-100/50"
+                          style={{ animationDelay: `${idx * 50}ms` }}
+                        >
+                          <div className="p-2.5 rounded-xl bg-gray-50 group-hover:bg-white group-hover:shadow-sm transition-all duration-300">
+                            <Icon className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
+                          </div>
+                          <span className="text-lg font-medium tracking-tight leading-none">{item.label}</span>
+                          <ChevronRight className="ml-auto w-4 h-4 text-gray-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                        </Link>
+                      );
+                    })}
                   </nav>
 
                   {/* CTA Button */}
@@ -174,10 +174,10 @@ export default function ClearomaHome() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full bg-gray-900 text-white px-6 py-4 rounded-xl font-semibold shadow-lg hover:bg-gray-800 hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+                      className="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-5 rounded-2xl font-bold shadow-lg shadow-green-100/50 hover:shadow-xl hover:shadow-green-200/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 group"
                     >
-                      <span>Inquire Now</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span className="text-lg">Inquire Now</span>
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     </a>
                   </div>
 
@@ -218,7 +218,7 @@ export default function ClearomaHome() {
               <h3 className="text-3xl font-semibold text-gray-800">Our Vision</h3>
             </div>
             <p className="text-lg md:text-xl text-gray-700 leading-relaxed font-light">
-              To pioneer sustainable, high-purity aroma and specialty chemicals that elevate global industries through innovation, quality, and ethical practices.
+              To produce sustainable, high-purity aroma and specialty chemicals that elevate global industries through innovation, quality, and ethical practices.
             </p>
           </div>
 
@@ -231,7 +231,7 @@ export default function ClearomaHome() {
               <h3 className="text-3xl font-semibold text-gray-800">Our Mission</h3>
             </div>
             <p className="text-lg md:text-xl text-gray-700 leading-relaxed font-light">
-              At Clearoma Chemicals, we craft pure, sustainable aroma and specialty chemicals through cutting-edge R&D. As global leaders in our segment, we blend science with nature to deliver unparalleled quality and transformative solutions that elevate industries worldwide.
+              To craft high quality & specialty chemicals that meets industry standards while inspiring new sensory experiences at Clearoma Chemicals, we craft pure, sustainable aroma and specialty chemicals through cutting-edge R&D. As global leaders in our segment, we blend science with nature to deliver unparalleled quality and transformative solutions that elevate industries worldwide.
             </p>
           </div>
         </div>
@@ -383,9 +383,9 @@ export default function ClearomaHome() {
       {/* CTA Section */}
       <section className="py-20 px-8 bg-green-600">
         <div className="max-w-4xl mx-auto text-center">
-          <h3 className="text-4xl md:text-5xl font-light text-white mb-6">Ready to Transform Your Fragrance?</h3>
+          <h3 className="text-4xl md:text-5xl font-light text-white mb-6">Ready to Transform Your AROMA?</h3>
           <p className="text-white text-lg font-light mb-8 opacity-90">
-            Discover our complete collection of premium fragrance chemicals and elevate your creations.
+            Discover our complete collection of premium aroma and specility chemicals to elevate your creations.
           </p>
           <Link href="/products" className="bg-white text-green-700 px-8 py-4 rounded-full font-semibold hover:shadow-2xl transition flex items-center gap-2 mx-auto w-fit">
             Explore Now <ArrowRight size={20} />

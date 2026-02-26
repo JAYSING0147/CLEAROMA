@@ -105,7 +105,7 @@ export function BackgroundPaths({
                             "Cosmetics",
                             "Home & Personal Care",
                             "Food & Flavors",
-                            "Pharma"
+                            "Pharmaceutical"
                         ].map((industry, index, array) => (
                             <div key={industry} className="flex items-center">
                                 <span className="hover:text-green-700 transition-colors duration-300 cursor-default drop-shadow-md">

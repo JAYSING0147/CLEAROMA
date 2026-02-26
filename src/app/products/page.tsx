@@ -4,7 +4,7 @@
 'use strict';
 import React from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import { ChevronRight, ShoppingBag, ChevronLeft, Info, FlaskConical, X, FileDown, List, Menu, Image as ImageIcon, ChevronDown, Eye } from 'lucide-react';
+import { ChevronRight, ShoppingBag, ChevronLeft, Info, FlaskConical, X, FileDown, List, Menu, Image as ImageIcon, ChevronDown, Eye, Home, Target, Mail, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -42,6 +42,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Sweet, Anise, Licorice</div>
         </div>
       ),
+      msdsFilename: 'Anethole MSDS.pdf',
       applications: <div>Anethole is a versatile compound widely utilized across various industries. In the realm of <b>flavors and fragrances</b>, it provides a distinct sweet anise profile, making it a key ingredient in <b>confectionery</b> and <b>oral care products</b>. Its <b>pharmaceutical applications</b> are significant, often serving as a precursor in drug synthesis. Additionally, it finds use in the <b>food industry</b> as a flavoring agent, in <b>cosmetics and personal care</b> for its scent, and even in <b>agriculture</b> for its potential bioactive properties.</div>
     },
     {
@@ -71,6 +72,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Mossy, earthy, phenolic</div>
         </div>
       ),
+      msdsFilename: 'Evernyl MSDS.pdf',
       applications: <div>Evernyl is a crucial ingredient in <b>modern perfumery</b>, celebrated for its ability to replicate the rich, mossy, and earthy notes of oakmoss. As a <b>synthetic substitute</b>, it offers a sustainable and consistent alternative to natural oakmoss, which is often restricted. Its stability and distinct odor profile make it indispensable in creating sophisticated <b>chypre and fougère fragrances</b>, as well as in various <b>cosmetic formulations</b> where a lasting, earthy base note is desired.</div>
     },
     {
@@ -100,6 +102,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Rich, warm, creamy sandalwood</div>
         </div>
       ),
+      msdsFilename: 'Sandelwood Mysore MSDS.pdf',
       applications: <div>Sandal Mysore Core is a premium synthetic sandalwood material, highly valued in <b>fine fragrance perfumery</b>. It captures the warm, creamy, and rich woody character of traditional Mysore sandalwood. This ingredient is extensively used to impart elegance and longevity to perfumes. Beyond fine fragrances, it enhances the olfactory experience in <b>high-end cosmetics</b> and <b>personal care products</b>, providing a luxurious and soothing scent profile.</div>
     },
     {
@@ -129,6 +132,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Woody, Sandalwood</div>
         </div>
       ),
+      msdsFilename: 'Bacdanol MSDS.pdf',
       applications: <div>Bacdanol is a powerful sandalwood note known for its excellent diffusion and substantivity. It is a staple in <b>fine fragrance perfumery</b>, adding a radiant and woody depth to compositions. Its versatility extends to <b>personal care products</b>, where it offers a clean and enduring scent. In the <b>home and air care sector</b>, Bacdanol is favored for its ability to create a warm and inviting atmosphere. It is also a popular choice in <b>incense manufacturing</b> due to its rich and meditative aroma.</div>
     },
     {
@@ -158,6 +162,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Sweet, floral, slightly spicy</div>
         </div>
       ),
+      msdsFilename: 'Anisyl Acetone MSDS.pdf',
       applications: <div>Anisyl Acetone is characterized by its sweet, floral, and slightly spicy aroma, reminiscent of raspberry and jasmine. It serves as a valuable modifier in <b>fine fragrances</b>, adding complexity and sweetness. In <b>personal care products</b>, <b>soaps</b>, and <b>detergents</b>, it provides a pleasant and lasting scent that survives processing. Its unique profile also makes it suitable for <b>incense</b>, where it contributes a sweet and comforting note.</div>
     },
     {
@@ -187,6 +192,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Fresh, floral, Muguet</div>
         </div>
       ),
+      msdsFilename: 'INDOLAROME.pdf',
       applications: <div>Indoflore is a unique ingredient offering a fresh, floral, and muguet (lily-of-the-valley) character with ozonic nuances. It is widely employed in <b>fine fragrances</b> to introduce a transparent and airy floralcy. Its stability makes it an excellent choice for <b>functional perfumery</b>, including <b>soaps and detergents</b>, where it imparts a clean and fresh scent. Additionally, it finds application in <b>incense</b> and certain <b>flavor formulations</b>, adding a subtle floral touch.</div>
     },
     {
@@ -216,6 +222,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Sweet, floral, orange-blossom</div>
         </div>
       ),
+      msdsFilename: 'Nerolin bromelia.pdf',
       applications: <div>Nerolin Bromelia is distinguished by its sweet, floral, and orange-blossom-like odor. It is a classic ingredient in <b>perfumery</b>, particularly for creating long-lasting <b>fine fragrances</b> and <b>cosmetics</b>. Its robustness allows it to perform well in <b>soaps</b>, <b>detergents</b>, and <b>household products</b>, masking base odors effectively. Furthermore, it serves as a <b>flavoring agent</b> and a <b>chemical intermediate</b> in the synthesis of other valuable compounds.</div>
     },
     {
@@ -245,6 +252,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Green, Melon-like</div>
         </div>
       ),
+      msdsFilename: 'Melonal MSDS.pdf',
       applications: <div>Melonal is renowned for its potent and fresh melon-like scent, which adds a watery and green dimension to <b>fragrances</b>. It is a key component in creating modern, aquatic, and fresh perfume accords. In <b>personal care</b> and <b>household products</b>, Melonal imparts a crisp and refreshing feeling. It is also utilized in the <b>flavor and food industry</b> to enhance fruit flavors, particularly melon and cucumber notes, providing a natural and juicy impression.</div>
     },
     {
@@ -274,6 +282,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Mild, almond-like</div>
         </div>
       ),
+      msdsFilename: 'P-hydroxy benzaldehyde.pdf',
       applications: <div>P-Hydroxybenzaldehyde is an aromatic aldehyde with a mild, almond-like odor. It plays a significant role in the <b>fragrance and flavor industries</b>, often used to impart nutty and sweet nuances. In <b>cosmetics and personal care</b>, it serves as a fragrance ingredient. Beyond its olfactory uses, it is a vital intermediate in the <b>agrochemical industry</b> and is used in the synthesis of various <b>pharmaceuticals</b> and organic compounds.</div>
     },
     {
@@ -303,6 +312,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Sweet, fruity, raspberry</div>
         </div>
       ),
+      msdsFilename: 'Rasberry Ketone MSDS.pdf',
       applications: <div>Raspberry Ketone is the primary aroma compound of red raspberries. It is extensively used in the <b>flavor industry</b> to create authentic fruit profiles for <b>beverages, candies, and desserts</b>. In <b>perfumery</b> and <b>cosmetics</b>, it adds a sweet, fruity, and warm note, essential for berry accords. Additionally, it has gained attention in the <b>weight management supplement</b> market, although its primary industrial application remains in fragrance and flavor formulation.</div>
     },
     {
@@ -332,6 +342,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Floral, jasmine, waxy</div>
         </div>
       ),
+      msdsFilename: 'Alpha Amyl cinnamic aldehyde MSDS.pdf',
       applications: <div>Alpha Amyl Cinnamic Aldehyde is a fundamental ingredient in the creation of <b>jasmine and other floral fragrances</b>. It provides a broad, warm, and oily-floral character that is essential for building realistic floral bouquets. Its excellent stability and cost-effectiveness make it a workhorse in <b>functional perfumery</b>, including <b>soaps, detergents, and fabric softeners</b>, ensuring a lasting and pleasant floral scent.</div>
     },
     {
@@ -361,6 +372,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Odorless</div>
         </div>
       ),
+      msdsFilename: '1.pdf',
       applications: <div>2,3,5-Triiodobenzoic acid (TIBA) is a specialized plant growth regulator used primarily in <b>agriculture</b> and <b>botanical research</b>. It functions by inhibiting the transport of auxin, a key plant hormone, thereby influencing plant growth patterns. This property allows it to be used to increase soybean yields, modify plant architecture, and study hormonal transport mechanisms in botanical laboratories.</div>
     },
     {
@@ -390,6 +402,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Odorless</div>
         </div>
       ),
+      msdsFilename: '1.pdf',
       applications: <div>Cloquintocet-mexyl is a critical safener used in <b>agriculture</b> to enhance the selectivity of <b>herbicides</b>. When applied in combination with specific herbicides, it protects crops such as wheat and barley from herbicide injury without reducing weed control efficacy. This ensures higher crop yields and safer application of potent weed management solutions.</div>
     },
     {
@@ -419,6 +432,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Odorless</div>
         </div>
       ),
+      msdsFilename: 'Alloxane mono hydrate.pdf',
       applications: <div>Alloxan Monohydrate is a compound of significant importance in <b>medical and biological research</b>. It is primarily utilized to induce <b>experimental diabetes</b> in laboratory animals by selectively destroying insulin-producing beta cells in the pancreas. This model allows researchers to study the mechanisms of diabetes, test potential treatments, and investigate diabetic complications.</div>
     },
     {
@@ -448,6 +462,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Not available</div>
         </div>
       ),
+      msdsFilename: '1,8-diaazafluoreb-9-one MSDS.pdf',
       applications: <div>1,8-Diazafluoren-9-one (DFO) is a versatile chemical intermediate with applications in <b>materials science</b> and <b>forensics</b>. It is used in the synthesis of <b>organic light-emitting diodes (OLEDs)</b> and other optoelectronic materials. Additionally, DFO is a potent reagent for detecting <b>latent fingerprints</b> on porous surfaces, making it a valuable tool in forensic science.</div>
     },
     {
@@ -477,6 +492,7 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Odorless</div>
         </div>
       ),
+      msdsFilename: 'Murexide MSDS Template.pdf',
       applications: <div>Murexide is a well-established complexometric indicator used in <b>analytical chemistry</b>. It is particularly effective for the <b>titration</b> of calcium, copper, nickel, and other metal ions. Its distinct color change in the presence of these metals allows for precise determination of metal concentrations in various solutions, making it a staple in chemical laboratories.</div>
     },
     {
@@ -506,8 +522,9 @@ function ProductsPageContent() {
           <div><b>Odour:</b> Pungent</div>
         </div>
       ),
+      msdsFilename: '4-Nitro Benzene Sulphonyl Chloride MSDS.pdf',
       applications: <div>4-Nitrobenzenesulfonyl chloride is a reactive sulfonyl chloride widely used in <b>organic synthesis</b>. It serves as a crucial intermediate in the <b>pharmaceutical industry</b> for the production of sulfa drugs and other therapeutic agents. In <b>peptide synthesis</b> and <b>biochemistry</b>, it acts as a protecting group for amines, facilitating the construction of complex molecular structures.</div>
-    }
+    },
   ];
 
   const searchParams = useSearchParams();
@@ -527,23 +544,36 @@ function ProductsPageContent() {
   const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
-    const preloadImages = async () => {
-      const imagePromises = chemicals.map((chemical) => {
-        return new Promise((resolve, reject) => {
+    const preloadEssentialImages = async () => {
+      // Only wait for the first image to show the page quickly
+      const essentialImages = [
+        chemicals[selectedIndex].bgImageUrl,
+        chemicals[(selectedIndex + 1) % chemicals.length].bgImageUrl
+      ];
+
+      const imagePromises = essentialImages.map((src) => {
+        return new Promise((resolve) => {
           const img = new window.Image();
-          img.src = chemical.bgImageUrl;
+          img.src = src;
           img.onload = resolve;
-          img.onerror = resolve; // Resolve even on error to avoid blocking
+          img.onerror = resolve;
         });
       });
 
       await Promise.all(imagePromises);
-      // Add a small delay for smoother transition
-      setTimeout(() => setIsLoading(false), 500);
+      setIsLoading(false);
+
+      // Silently preload the rest in the background
+      chemicals.forEach((chemical, index) => {
+        if (index !== selectedIndex && index !== (selectedIndex + 1) % chemicals.length) {
+          const img = new window.Image();
+          img.src = chemical.bgImageUrl;
+        }
+      });
     };
 
-    preloadImages();
-  }, [chemicals]);
+    preloadEssentialImages();
+  }, [chemicals, selectedIndex]);
 
 
 
@@ -570,7 +600,7 @@ function ProductsPageContent() {
   }, [selectedIndex]);
 
   React.useEffect(() => {
-    // Generate floating elements
+    // Generate floating elements only once
     const elements = Array.from({ length: 6 }).map((_, i) => ({
       id: i,
       left: Math.random() * 100,
@@ -579,7 +609,6 @@ function ProductsPageContent() {
       duration: 15 + Math.random() * 10
     }));
     setFloatingElements(elements);
-    setLogoCacheKey(Date.now());
   }, []);
 
   React.useEffect(() => {
@@ -649,8 +678,8 @@ function ProductsPageContent() {
 
   const handleDownloadMSDS = () => {
     const link = document.createElement('a');
-    link.href = `/${selected.id}.pdf`;
-    link.download = `${selected.name}_MSDS.pdf`;
+    link.href = `/${selected.msdsFilename}`;
+    link.download = selected.msdsFilename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -763,31 +792,30 @@ function ProductsPageContent() {
   return (
     <div className={`min-h-screen font-sans bg-gradient-to-br ${selected.bgGradient} transition-colors duration-500 relative overflow-hidden flex flex-col`}>
       <div className="absolute top-0 left-0 w-full h-screen z-0 opacity-50">
-        {animationDirection !== 'none' && logoCacheKey && (
+        {animationDirection !== 'none' && (
           <div className={`absolute inset-0 ${animationDirection === 'next' ? 'slide-next-exit' : 'slide-prev-exit'}`}>
             <Image
               key={`${previous.id}-bg`}
-              src={`${previous.bgImageUrl}?v=${logoCacheKey}`}
+              src={previous.bgImageUrl}
               alt=""
               fill
               className={`object-cover blur-light ${previous.id === 7 ? 'scale-[1.2]' : ''}`}
             />
           </div>
         )}
-        {logoCacheKey && (
-          <div
-            className={`absolute inset-0 ${animationDirection !== 'none' ? (animationDirection === 'next' ? 'slide-next-enter' : 'slide-prev-enter') : ''}`}
-            onAnimationEnd={() => setAnimationDirection('none')}
-          >
-            <Image
-              key={`${selected.id}-bg`}
-              src={`${selected.bgImageUrl}?v=${logoCacheKey}`}
-              alt=""
-              fill
-              className={`object-cover blur-light ${selected.id === 7 ? 'scale-[1.2]' : ''}`}
-            />
-          </div>
-        )}
+        <div
+          className={`absolute inset-0 ${animationDirection !== 'none' ? (animationDirection === 'next' ? 'slide-next-enter' : 'slide-prev-enter') : ''}`}
+          onAnimationEnd={() => setAnimationDirection('none')}
+        >
+          <Image
+            key={`${selected.id}-bg`}
+            src={selected.bgImageUrl}
+            alt=""
+            fill
+            priority={true}
+            className={`object-cover blur-light ${selected.id === 7 ? 'scale-[1.2]' : ''}`}
+          />
+        </div>
       </div>
 
 
@@ -967,34 +995,39 @@ function ProductsPageContent() {
                 {/* Navigation Links */}
                 <nav className="flex-1 flex flex-col gap-2">
                   {[
-                    { href: "/", label: "Home", icon: "🏠" },
-                    { href: "/about", label: "About", icon: "✨" },
-                    { href: "/products", label: "Products", icon: "🧪", isActive: true },
-                    { href: "/strategies", label: "Strategies", icon: "🎯" },
-                    { href: "/#contact", label: "Contact", icon: "📧" },
-                  ].map((item, idx) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`group flex items-center gap-4 px-4 py-4 rounded-xl transition-all duration-300 ${item.isActive ? 'text-gray-900 bg-gray-100' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'}`}
-                      style={{ animationDelay: `${idx * 50}ms` }}
-                    >
-                      <span className="text-xl group-hover:scale-110 transition-transform duration-300">{item.icon}</span>
-                      <span className="text-lg font-medium tracking-wide">{item.label}</span>
-                      <ChevronRight className="ml-auto w-4 h-4 text-gray-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                    </Link>
-                  ))}
+                    { href: "/", label: "Home", icon: Home },
+                    { href: "/about", label: "About", icon: Info },
+                    { href: "/products", label: "Products", icon: FlaskConical, isActive: true },
+                    { href: "/strategies", label: "Strategies", icon: Target },
+                    { href: "/#contact", label: "Contact", icon: Mail },
+                  ].map((item, idx) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`group flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 border border-transparent ${item.isActive ? 'text-green-700 bg-green-50/50 border-green-100/50' : 'text-gray-600 hover:text-green-700 hover:bg-green-50/50 hover:border-green-100/50'}`}
+                        style={{ animationDelay: `${idx * 50}ms` }}
+                      >
+                        <div className={`p-2.5 rounded-xl transition-all duration-300 ${item.isActive ? 'bg-white shadow-sm' : 'bg-gray-50 group-hover:bg-white group-hover:shadow-sm'}`}>
+                          <Icon className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
+                        </div>
+                        <span className="text-lg font-medium tracking-tight leading-none">{item.label}</span>
+                        <ChevronRight className="ml-auto w-4 h-4 text-gray-300 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                      </Link>
+                    );
+                  })}
                 </nav>
 
                 {/* CTA Button */}
                 <div className="mt-auto pt-8">
                   <button
                     onClick={() => { setMobileMenuOpen(false); handleInquireNow(); }}
-                    className="flex items-center justify-center gap-2 w-full bg-gray-900 text-white px-6 py-4 rounded-xl font-semibold shadow-lg hover:bg-gray-800 hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+                    className="flex items-center justify-center gap-3 w-full bg-gradient-to-r from-green-600 to-green-700 text-white px-6 py-5 rounded-2xl font-bold shadow-lg shadow-green-100/50 hover:shadow-xl hover:shadow-green-200/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 group"
                   >
-                    <span>Inquire Now</span>
-                    <ChevronRight className="w-4 h-4" />
+                    <span className="text-lg">Inquire Now</span>
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
 
@@ -1117,7 +1150,7 @@ function ProductsPageContent() {
           </DialogHeader>
           <div className="w-full flex-1 bg-gray-100">
             <iframe
-              src={`/${selected.id}.pdf#toolbar=0`}
+              src={`/${selected.msdsFilename}#toolbar=0`}
               className="w-full h-full"
               title={`MSDS for ${selected.name}`}
             />
